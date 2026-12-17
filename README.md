@@ -1,29 +1,25 @@
 # Password Analyzer and Generator
 
-Python desktop app that checks password strength in real time, suggests improvements, and generates secure passwords.
+A local Tkinter desktop app with two tabs. The analyzer updates a five-level
+meter and suggests improvements as you type. The generator lets you choose
+character groups and a length of 6–128 characters, then copy the result.
 
-## Features
-
-- Strength meter with five levels
-- List of missing requirements
-- Password generator from 6 to 128 characters
-- Options for uppercase, lowercase, numbers and symbols
-- Copy-to-clipboard button
-
-## Stack
-
-Python · Tkinter · `secrets` · `re` · `unittest` (standard library only)
+The meter estimates strength from length, character variety, repetition and
+a small built-in list of common passwords. It can give high scores to
+predictable passwords or ones exposed in data breaches.
 
 ## Run
 
-```bash
+Use Python 3 with Tkinter. On Ubuntu, install `python3-tk` if needed.
+
+```sh
 python app.py
 ```
 
-On Windows, use `py app.py` if `python` is not available.
+On Windows, use `py` if `python` is unavailable.
 
 ## Tests
 
-```bash
+```sh
 python -m unittest -v
 ```
