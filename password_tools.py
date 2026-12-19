@@ -72,9 +72,7 @@ def analyze_password(password: str) -> dict:
     # mesmo que tenha pontuado em outros critérios.
     if len(password) < 8 and score > 4:
         level = "Fraca"
-    elif len(password) < 12 and score > 6:
-        level = "Intermediária"
-    elif category_count < 3 and score > 6:
+    elif (len(password) < 12 or category_count < 3) and score > 6:
         level = "Intermediária"
 
     percentage_by_level = {
