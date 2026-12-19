@@ -45,7 +45,8 @@ def analyze_password(password: str) -> dict:
     if len(password) >= 16:
         score += 1
 
-    score += sum((has_lower, has_upper, has_digit, has_special))
+    category_count = sum((has_lower, has_upper, has_digit, has_special))
+    score += category_count
 
     if password and len(set(password)) / len(password) >= 0.60:
         score += 1
@@ -69,7 +70,6 @@ def analyze_password(password: str) -> dict:
 
     # Uma senha curta ou com pouca variedade não deve receber nível alto,
     # mesmo que tenha pontuado em outros critérios.
-    category_count = sum((has_lower, has_upper, has_digit, has_special))
     if len(password) < 8 and score > 4:
         level = "Fraca"
     elif len(password) < 12 and score > 6:
