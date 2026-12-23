@@ -11,16 +11,9 @@ import string
 
 SPECIAL_CHARACTERS = "!@#$%^&*_-+=?"
 AMBIGUOUS_CHARACTERS = "Il1O0o"
-COMMON_PASSWORDS = {
-    "123456",
-    "12345678",
-    "123456789",
-    "admin",
-    "password",
-    "qwerty",
-    "senha",
-    "senha123",
-}
+COMMON_PASSWORDS = {"123456", "admin", "password", "qwerty", "senha"}
+# Trocas comuns, para reconhecer "p@ssw0rd" como "password".
+LOOKALIKES = str.maketrans("@4301$5", "aaeoiss")
 
 
 def analyze_password(password: str) -> dict:
@@ -35,7 +28,10 @@ def analyze_password(password: str) -> dict:
     has_digit = bool(re.search(r"\d", password))
     has_special = bool(re.search(r"[^A-Za-z0-9\s]", password))
     has_repetition = bool(re.search(r"(.)\1\1", password))
-    is_common = password.lower() in COMMON_PASSWORDS
+    lowered = password.lower()
+    is_common = any(
+        word in lowered or word in lowered.translate(LOOKALIKES) for word in COMMON_PASSWORDS
+    )
 
     score = 0
     if len(password) >= 8:
@@ -68,9 +64,9 @@ def analyze_password(password: str) -> dict:
     else:
         level = "Muito forte"
 
-    # Uma senha curta ou com pouca variedade não deve receber nível alto,
-    # mesmo que tenha pontuado em outros critérios.
-    if len(password) < 8 and score > 4:
+    # Uma senha curta, com palavra comum ou com pouca variedade não deve receber
+    # nível alto, mesmo que tenha pontuado em outros critérios.
+    if (len(password) < 8 or is_common) and score > 4:
         level = "Fraca"
     elif (len(password) < 12 or category_count < 3) and score > 6:
         level = "Intermediária"

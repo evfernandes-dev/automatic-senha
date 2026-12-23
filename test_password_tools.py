@@ -17,6 +17,13 @@ class AnalyzePasswordTests(unittest.TestCase):
         self.assertTrue(result["checks"]["common"])
         self.assertIn("Evite senhas comuns ou fáceis de adivinhar.", result["feedback"])
 
+    def test_common_word_inside_the_password_limits_the_level(self) -> None:
+        for password in ("Password123!", "Senha123456!", "P@ssw0rd-2026", "senha123"):
+            with self.subTest(password=password):
+                result = analyze_password(password)
+                self.assertEqual(result["level"], "Fraca")
+                self.assertTrue(result["checks"]["common"])
+
     def test_balanced_long_password_is_very_strong(self) -> None:
         result = analyze_password("Gato-Azul_92!Rio")
         self.assertEqual(result["level"], "Muito forte")
