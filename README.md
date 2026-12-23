@@ -4,7 +4,7 @@ Python desktop app that checks password strength in real time, suggests improvem
 
 ## Features
 
-- Strength meter with five levels
+- Strength meter with five levels. A common word inside the password, such as `Password123!` or `P@ssw0rd`, limits it to weak
 - List of missing requirements
 - Password generator from 6 to 128 characters
 - Options for uppercase, lowercase, numbers and symbols
